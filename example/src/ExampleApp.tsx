@@ -1,12 +1,12 @@
-import React, { FC, useEffect, useState, useRef } from 'react';
-import ReactDOM from 'react-dom';
+import {StrictMode, useEffect, useState, useRef} from 'react';
+import {createRoot} from 'react-dom/client';
 
 import useInfiniteScroll from '../../src/useInfiniteScroll';
 
-import './exampleApp.scss';
+import './exampleApp.css';
 import LoadingSpinner from './LoadingSpinner';
 
-const App: FC = () => {
+function App() {
   const [items, setItems] = useState<string[]>([]);
   const containerRef = useRef<null | HTMLDivElement>(null);
 
@@ -19,7 +19,7 @@ const App: FC = () => {
   const noMoreItems = () => items.length > 1000;
 
   function createItems(length = 20, count?: number): string[] {
-    return Array.from({ length }, (_, i) => `Item #${count ? i + count : i}`);
+    return Array.from({length}, (_, i) => `Item #${count ? i + count : i}`);
   }
 
   function loadMoreItems() {
@@ -51,8 +51,19 @@ const App: FC = () => {
       </div>
     </div>
   );
-};
+}
 
 export default App;
 
-ReactDOM.render(<App />, document.getElementById('appRoot'));
+const appRoot = document.getElementById('appRoot');
+
+if (!appRoot) {
+  throw new Error('Failed to find the app root element');
+}
+
+const root = createRoot(appRoot);
+root.render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

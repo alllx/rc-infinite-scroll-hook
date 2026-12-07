@@ -13,7 +13,7 @@ Infinite scroll react hook.
 
 ## Demo
 
-For example of the rc-infinite-scroll-hook, go to https://alllx.github.com/rc-infinite-scroll-hook.
+For example of the rc-infinite-scroll-hook, go to https://alllx.github.io/rc-infinite-scroll-hook.
 
 OR
 
@@ -21,8 +21,8 @@ To run that demo on your own computer:
 
 - Clone this repository
 - `npm i`
-- `npm start`
-- Visit http://localhost:1234/
+- `npm run preview`
+- Visit http://localhost:5173/
 
 ## Getting Started
 
@@ -40,8 +40,10 @@ To run that demo on your own computer:
 
 ### Supported properties
 
-```
+```ts
+{
   containerRef: MutableRefObject<HTMLElement | null>;
   fetchItems: () => Promise<any>;
   triggerFetchPos?: number; // default: 300, height in pixels to the end of the scroll, to start fetching items earlier.
+}
 ```

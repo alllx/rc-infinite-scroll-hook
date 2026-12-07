@@ -1,13 +1,11 @@
-import React, { FC } from 'react';
-
-import './loadingSpinner.scss';
+import './loadingSpinner.css';
 
 interface Props {
   loading?: boolean;
 }
 
-const LoadingSpinner: FC<Props> = (props) => {
-  return props.loading ? (
+function LoadingSpinner({loading = true}: Props) {
+  return loading ? (
     <div className="loading-spinner">
       <div className="pulse" />
       <div className="pulse pulse-2" />
@@ -15,9 +13,5 @@ const LoadingSpinner: FC<Props> = (props) => {
     </div>
   ) : null;
 };
-
-LoadingSpinner.defaultProps = {
-  loading: true,
-}
 
 export default LoadingSpinner;
