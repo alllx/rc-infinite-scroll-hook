@@ -14,15 +14,15 @@ export function ScrollExample() {
   const containerRef = useRef<HTMLUListElement>(null);
 
   // Third argument is the trigger fetch position - distance from the bottom of the container to trigger the fetch. In this example, we will trigger the fetch when the user is 100px from the bottom of the scrollable container. This is around 3 items from the bottom of the list.
-  const [isLoadingMore] = useInfiniteScroll(containerRef, getItems, 100);
-  // Flag when there are no more items to load. In this example, we will stop loading after 40 items.
-  const noMoreItems = items.length > 40;
+  const isFetching = useInfiniteScroll(containerRef, getItems, 100);
 
   function loadMoreItems() {
     setItems((items) => [...items, ...createItems(10, items.length + 1)]);
   }
   //Loading items stub function, the hook just needs a promise to know when the loading is done, so we will just resolve it after 2 seconds.
   function getItems(): Promise<void> {
+    // Flag when there are no more items to load. In this example, we will stop loading after 40 items.
+    const noMoreItems = items.length > 40;
     return !noMoreItems
       ? new Promise((res) => {
           setTimeout(() => res(loadMoreItems()), 2000);
@@ -39,7 +39,7 @@ export function ScrollExample() {
             {item}
           </li>
         ))}
-        {isLoadingMore && !noMoreItems && (
+        {isFetching && (
           <li className="spinner-container">
             <LoadingSpinner />
           </li>

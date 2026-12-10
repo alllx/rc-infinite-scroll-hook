@@ -23,7 +23,7 @@ describe('useInfiniteScroll', () => {
     const fetchItems = vi.fn(() => Promise.resolve());
     const {result} = renderHook(() => useInfiniteScroll(useRef(container), fetchItems, 10));
 
-    expect(result.current[0]).toBe(false);
+    expect(result.current).toBe(false);
     await act(() => container.dispatchEvent(new Event('scroll')));
     expect(fetchItems).not.toHaveBeenCalled();
   });
@@ -39,7 +39,7 @@ describe('useInfiniteScroll', () => {
     });
 
     expect(fetchItems).toHaveBeenCalledTimes(1);
-    expect(result.current[0]).toBe(false);
+    expect(result.current).toBe(false);
   });
 
   it('uses the default trigger distance of 100 pixels', async () => {
@@ -68,10 +68,10 @@ describe('useInfiniteScroll', () => {
 
     await act(() => container.dispatchEvent(new Event('scroll')));
     expect(fetchItems).toHaveBeenCalledTimes(1);
-    expect(result.current[0]).toBe(true);
+    expect(result.current).toBe(true);
 
     await act(async () => resolveRequest());
-    expect(result.current[0]).toBe(false);
+    expect(result.current).toBe(false);
 
     await act(() => container.dispatchEvent(new Event('scroll')));
     expect(fetchItems).toHaveBeenCalledTimes(2);
@@ -84,7 +84,7 @@ describe('useInfiniteScroll', () => {
 
     await act(() => container.dispatchEvent(new Event('scroll')));
     expect(fetchItems).toHaveBeenCalledTimes(1);
-    expect(result.current[0]).toBe(true);
+    expect(result.current).toBe(true);
 
     act(() => {
       container.dispatchEvent(new Event('scroll'));
@@ -94,7 +94,7 @@ describe('useInfiniteScroll', () => {
     await act(() => vi.advanceTimersByTime(300));
 
     expect(fetchItems).toHaveBeenCalledTimes(1);
-    expect(result.current[0]).toBe(true);
+    expect(result.current).toBe(true);
   });
 
   it('processes a throttled trailing scroll event after the throttle interval', async () => {
