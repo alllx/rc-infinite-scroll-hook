@@ -1,7 +1,7 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 
-import {App} from './ExampleApp';
+import {ScrollExample} from './ScrollExample/ScrollExample';
 
 const appRoot = document.getElementById('appRoot');
 
@@ -11,6 +11,6 @@ if (!appRoot) {
 
 createRoot(appRoot).render(
   <StrictMode>
-    <App />
+    <ScrollExample />
   </StrictMode>,
 );

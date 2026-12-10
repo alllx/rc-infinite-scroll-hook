@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 example/dist
+coverage
 *.local
 
 # Editor directories and files

@@ -1,15 +1,15 @@
 import {useState, useRef} from 'react';
 
-import useInfiniteScroll from '../../src/useInfiniteScroll';
+import useInfiniteScroll from '../../../src/useInfiniteScroll';
 
-import './exampleApp.css';
-import {LoadingSpinner} from './LoadingSpinner/LoadingSpinner';
+import './scrollExample.css';
+import {LoadingSpinner} from '../LoadingSpinner/LoadingSpinner';
 
 function createItems(length = 10, count?: number): string[] {
   return Array.from({length}, (_, i) => `Item #${count ? i + count : i}`);
 }
 
-export function App() {
+export function ScrollExample() {
   const [items, setItems] = useState<string[]>(() => createItems(10, 1));
   const containerRef = useRef<HTMLUListElement>(null);
 

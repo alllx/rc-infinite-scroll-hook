@@ -15,7 +15,7 @@ For example of the rc-infinite-scroll-hook, go to https://alllx.github.io/rc-inf
 
 OR
 
-To run that demo on your own computer:
+To run that demo locally:
 
 - Clone this repository
 - `npm i`
