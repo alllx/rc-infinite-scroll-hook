@@ -1,18 +1,35 @@
-const throttle = (callback: () => void, limit = 300) => {
-  let wait = false;
-  let callbackTiemout: number;
+type ThrottledFunction = (() => void) & {cancel: () => void};
 
-  return () => {
-    if (!wait) {
-      clearTimeout(callbackTiemout);
-      callback();
-      wait = true;
-      setTimeout(() => {
-        wait = false;
-        callbackTiemout = window.setTimeout(callback, limit);
-      }, limit);
+export function throttle(callback: () => void, limit = 300): ThrottledFunction {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let trailingCall = false;
+
+  const throttled: ThrottledFunction = () => {
+    if (timer !== undefined) {
+      trailingCall = true;
+      return;
     }
-  };
-};
 
-export default throttle;
+    timer = setTimeout(() => {
+      timer = undefined;
+
+      if (trailingCall) {
+        trailingCall = false;
+        callback();
+      }
+    }, limit);
+
+    callback();
+  };
+
+  throttled.cancel = () => {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      timer = undefined;
+    }
+
+    trailingCall = false;
+  };
+
+  return throttled;
+}

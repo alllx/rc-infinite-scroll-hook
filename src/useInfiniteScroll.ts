@@ -1,34 +1,20 @@
-import {useState, useEffect, useCallback} from 'react';
+import {useState, useEffect} from 'react';
 import type {RefObject, Dispatch, SetStateAction} from 'react';
 
-import throttle from './throttle';
+import {throttle} from './throttle';
 
 function useInfiniteScroll(
   containerRef: RefObject<HTMLElement | null>,
   fetchItems: () => Promise<any>,
-  triggerFetchPos = 300,
+  triggerFetchPos = 100,
 ): [boolean, Dispatch<SetStateAction<boolean>>] {
   const [isFetching, setIsFetching] = useState(false);
 
   useEffect(() => {
-    if (containerRef.current) {
-      containerRef.current.addEventListener('scroll', throttleOnScroll);
-    }
-    return () => {
-      if (containerRef.current) {
-        containerRef.current.removeEventListener('scroll', throttleOnScroll);
-      }
-    };
-  }, []);
+    const el = containerRef.current;
+    if (!el) return;
 
-  useEffect(() => {
-    if (isFetching) {
-      fetchItems().finally(() => setIsFetching(false));
-    }
-  }, [isFetching]);
-
-  const throttleOnScroll = useCallback(
-    throttle(() => {
+    const throttleOnScroll = throttle(() => {
       const el = containerRef.current;
 
       if (
@@ -38,9 +24,21 @@ function useInfiniteScroll(
       ) {
         setIsFetching(true);
       }
-    }),
-    [],
-  );
+    });
+
+    el.addEventListener('scroll', throttleOnScroll);
+
+    return () => {
+      el.removeEventListener('scroll', throttleOnScroll);
+      throttleOnScroll.cancel();
+    };
+  }, [containerRef, isFetching, triggerFetchPos]);
+
+  useEffect(() => {
+    if (isFetching) {
+      void fetchItems().finally(() => setIsFetching(false));
+    }
+  }, [fetchItems, isFetching]);
 
   return [isFetching, setIsFetching];
 }

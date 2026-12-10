@@ -4,6 +4,7 @@ src
 example
 test
 tsconfig.json
-.travis.yml
 .coveralls.yml
+.oxfmtrc.json
+.oxlintrc.json
 .gitignore
