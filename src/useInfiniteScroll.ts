@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react';
-import type {RefObject, Dispatch, SetStateAction} from 'react';
+import type {RefObject} from 'react';
 
 import {throttle} from './throttle';
 
@@ -29,7 +29,7 @@ function useInfiniteScroll(
       throttleOnScroll.cancel();
     };
   }, [containerRef, isFetching, fetchThreshold]);
-
+  //Instead of useEffect below I could have used the useEffectEvent hook from react 19.2 but I wanted to keep this hook compatible with react 16.
   useEffect(() => {
     if (isFetching) {
       void fetchItems().finally(() => setIsFetching(false));
